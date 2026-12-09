@@ -1,0 +1,137 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using ASPNETCore_DB.Data
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+@inject SQLiteDBContext DbContext
+
+@{
+    string role = "";
+    bool isStudent = false;
+    bool isConsumer = false;
+
+    if (SignInManager.IsSignedIn(User))
+    {
+        role = User.IsInRole("Admin") ? "Admin" : "User";
+        var email = User.Identity?.Name?.ToLower();
+
+        if (!string.IsNullOrEmpty(email) && role == "User")
+        {
+            isStudent = DbContext.Students.Any(s => s.Email.ToLower() == email);
+            isConsumer = DbContext.Consumers.Any(c => c.Email.ToLower() == email);
+        }
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - ASPNETCore_DB</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="d-flex flex-column min-vh-100">
+        <header>
+            <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom shadow-sm">
+                <div class="container">
+                    <a class="navbar-brand fw-bold text-primary" asp-controller="Home" asp-action="Index">Student Portal</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav me-auto">
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            </li>
+
+                            @* Show About & Contact only on Product Index page *@
+                            @if (ViewContext.RouteData.Values["controller"]?.ToString() == "Product" &&
+                            ViewContext.RouteData.Values["action"]?.ToString() == "Index")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Pages" asp-action="About">About</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Pages" asp-action="Contact">Contact</a>
+                                </li>
+                            }
+
+                            @if (SignInManager.IsSignedIn(User))
+                            {
+                                if (role == "Admin")
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-controller="Student" asp-action="Index">Student List</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-controller="Consumer" asp-action="Index">Consumer List</a>
+                                    </li>
+                                }
+                                else if (role == "User")
+                                {
+                                    if (isStudent)
+                                    {
+                                        <li class="nav-item">
+                                            <a class="nav-link" asp-controller="Student" asp-action="Details">Your Student Profile</a>
+                                        </li>
+                                    }
+                                    else if (isConsumer)
+                                    {
+                                        <li class="nav-item">
+                                            <a class="nav-link" asp-controller="Consumer" asp-action="Details">Your Consumer Profile</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link text-success" asp-controller="Product" asp-action="Index">🛍️ Shop Products</a>
+                                        </li>
+                                    }
+                                    else
+                                    {
+                                        <li class="nav-item">
+                                            <a class="nav-link" asp-controller="Student" asp-action="Create">Enroll as Student</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" asp-controller="Consumer" asp-action="Create">Register as Consumer</a>
+                                        </li>
+                                    }
+                                }
+                            }
+                        </ul>
+
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <partial name="_LoginPartial" />
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main role="main" class="flex-fill container pt-4">
+            @RenderBody()
+        </main>
+
+        <footer class="bg-light text-muted border-top py-3 mt-auto">
+            <div class="container d-flex justify-content-between">
+                <span>&copy; 2025 - ASPNETCore_DB</span>
+                <div>
+                    <a href="https://www.linkedin.com" target="_blank" class="text-muted me-3">LinkedIn</a>
+                    <a href="https://www.facebook.com" target="_blank" class="text-muted me-3">Facebook</a>
+                    <a href="https://www.twitter.com" target="_blank" class="text-muted">Twitter</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

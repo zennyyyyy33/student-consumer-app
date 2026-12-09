@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Initialize Database Page";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-10 offset-md-1">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Student Management System</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="card-title text-secondary">Creating and Seeding Database...</h4>
+                    <hr />
+                    <div class="alert alert-info mt-3" role="alert">
+                        @ViewBag.SeedDbFeedback
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

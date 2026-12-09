@@ -1,0 +1,34 @@
+﻿@model ASPNETCore_DB.Models.Consumer
+
+@{
+    ViewData["Title"] = "Consumer Details";
+}
+
+<h2 class="mt-4 mb-3 text-primary">Consumer Details</h2>
+
+<div class="card shadow-sm p-4 mb-4">
+    <h4 class="mb-3 text-secondary">Information</h4>
+    <dl class="row">
+        <dt class="col-sm-3">Full Name</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.FullName)</dd>
+
+        <dt class="col-sm-3">Phone Number</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.PhoneNumber)</dd>
+
+        <dt class="col-sm-3">Email Address</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+
+        <dt class="col-sm-3">Address</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Address)</dd>
+
+        <dt class="col-sm-3">Profile Image</dt>
+        <dd class="col-sm-9">
+            <img src="@Url.Content(WebConstants.ImagePath + Model.ImagePath)" alt="Consumer Image" width="100" class="img-thumbnail shadow-sm" />
+        </dd>
+    </dl>
+
+    <div class="mt-4">
+        <a asp-action="Edit" asp-route-id="@Model.ConsumerId" class="btn btn-outline-primary me-2">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>

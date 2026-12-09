@@ -1,0 +1,35 @@
+﻿@page
+@model LogoutModel
+
+@{
+    ViewData["Title"] = "Log out";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">@ViewData["Title"]</h4>
+                </div>
+                <div class="card-body text-center">
+                    @if (User.Identity?.IsAuthenticated ?? false)
+                    {
+                        <p class="mb-4">Are you sure you want to log out of your account?</p>
+                        <form class="d-inline" asp-area="Identity" asp-page="/Account/Logout"
+                              asp-route-returnUrl="@Url.Page("/Index", new { area = "" })" method="post">
+                            <button type="submit" class="btn btn-outline-danger btn-lg">Confirm Logout</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="alert alert-success" role="alert">
+                            You have successfully logged out.
+                        </div>
+                        <a class="btn btn-primary" asp-page="/Account/Login">Log in Again</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

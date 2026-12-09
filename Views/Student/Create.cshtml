@@ -1,0 +1,57 @@
+﻿@model ASPNETCore_DB.Models.Student
+
+@{
+    ViewData["Title"] = "Create Student";
+}
+
+<h2 class="mt-4 mb-3">Register New Student</h2>
+
+<div class="card shadow-sm p-4 mb-4">
+    <form asp-action="Create" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="StudentNumber" class="form-label fw-semibold"></label>
+            <input asp-for="StudentNumber" class="form-control" placeholder="Enter student number" />
+            <span asp-validation-for="StudentNumber" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="FirstName" class="form-label fw-semibold"></label>
+            <input asp-for="FirstName" class="form-control" placeholder="Enter first name" />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Surname" class="form-label fw-semibold"></label>
+            <input asp-for="Surname" class="form-control" placeholder="Enter surname" />
+            <span asp-validation-for="Surname" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="EnrollmentDate" class="form-label fw-semibold"></label>
+            <input asp-for="EnrollmentDate" class="form-control" type="date" />
+            <span asp-validation-for="EnrollmentDate" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Upload Photo</label>
+            <input type="file" name="files" id="uploadBox" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label fw-semibold"></label>
+            <input asp-for="Email" class="form-control" placeholder="Enter email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Create</button>
+        <a asp-action="Index" class="btn btn-outline-secondary ms-2">Back to List</a>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

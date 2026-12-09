@@ -1,0 +1,60 @@
+﻿@model ASPNETCore_DB.Models.Consumer
+
+@{
+    ViewData["Title"] = "Edit Consumer";
+}
+
+<h2 class="mt-4 mb-3 text-primary">Edit Consumer</h2>
+
+<div class="card shadow-sm p-4 mb-4">
+    <form asp-action="Edit" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="ConsumerId" />
+
+        <div class="mb-3">
+            <label asp-for="FullName" class="form-label">Full Name</label>
+            <input asp-for="FullName" class="form-control" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PhoneNumber" class="form-label">Phone Number</label>
+            <input asp-for="PhoneNumber" class="form-control" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">Email</label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Address" class="form-label">Address</label>
+            <input asp-for="Address" class="form-control" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Current Profile Image</label>
+            <input type="hidden" value="@Model.ImagePath" name="PhotoName" />
+            <div>
+                <img src="@Url.Content(WebConstants.ImagePath + Model.ImagePath)" width="120" class="img-thumbnail rounded shadow-sm" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Upload New Profile Image</label>
+            <input type="file" name="files" id="uploadBox" class="form-control" />
+        </div>
+
+        <div class="mt-4">
+            <input type="submit" value="Save Changes" class="btn btn-success me-2" />
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

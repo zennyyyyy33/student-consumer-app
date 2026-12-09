@@ -1,0 +1,60 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    var role = ViewData["UserRole"]?.ToString();
+}
+
+<div class="container-fluid border-bottom mb-4 py-3">
+    <h1 class="display-4 text-center text-primary">Welcome to the Unified Platform</h1>
+</div>
+
+<div class="container">
+    @if (User.Identity.IsAuthenticated)
+    {
+        <div class="row mb-4">
+            <div class="col-md-8 offset-md-2">
+                <div class="alert alert-info text-center shadow-sm">
+                    <h4 class="alert-heading">Logged In Information</h4>
+                    <hr />
+                    <p><strong>User ID:</strong> @ViewData["UserID"]</p>
+                    <p><strong>User Name:</strong> @ViewData["UserName"]</p>
+                    <p><strong>User Role:</strong> @ViewData["UserRole"]</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-md-8 offset-md-2 text-center">
+                @if (role == "Student")
+                {
+                    <h2 class="mb-4 text-secondary">Student Portal</h2>
+                    <a class="btn btn-primary" asp-controller="Student" asp-action="Details">View Your Student Profile</a>
+                }
+                else if (role == "Consumer")
+                {
+                    <h2 class="mb-4 text-secondary">Business Portal</h2>
+                    <a class="btn btn-success" asp-controller="Consumer" asp-action="Details">View Your Consumer Profile</a>
+                }
+                else if (role == "Admin")
+                {
+                    <h2 class="mb-4 text-secondary">Admin Dashboard</h2>
+                    <a class="btn btn-outline-primary me-2" asp-controller="Student" asp-action="Index">Manage Students</a>
+                    <a class="btn btn-outline-success" asp-controller="Consumer" asp-action="Index">Manage Consumers</a>
+                }
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Guest / Not logged in -->
+        <div class="row mb-5">
+            <div class="col-md-8 offset-md-2 text-center">
+                <h2 class="text-secondary mb-4">Choose Your Portal</h2>
+                <div class="d-grid gap-3 d-md-block">
+                    <a class="btn btn-outline-primary me-2" asp-area="Identity" asp-page="/Account/Register" asp-route-role="Student">Register as Student</a>
+                    <a class="btn btn-outline-success me-2" asp-area="Identity" asp-page="/Account/Register" asp-route-role="Consumer">Register as Consumer</a>
+                    <a class="btn btn-outline-dark" asp-area="Identity" asp-page="/Account/Login">Admin Login</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
